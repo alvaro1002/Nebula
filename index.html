@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nebula Defender</title>
+    <style>
+        body { background-color: black; color: white; }
+        canvas { border: 1px solid white; }
+    </style>
+</head>
+<body>
+    <h1>Nebula Defender Space Shooter Game</h1>
+    <canvas id="gameCanvas" width="800" height="600"></canvas>
+    <script>
+        // Game variables
+        let canvas = document.getElementById('gameCanvas');
+        let ctx = canvas.getContext('2d');
+        let spaceship;
+        let bullets = [];
+        let aliens = [];
+        
+        function init() {
+            spaceship = { x: canvas.width / 2, y: canvas.height - 30, width: 50, height: 50 };
+            requestAnimationFrame(gameLoop);
+        }
+        
+        function gameLoop() {
+            update();
+            draw();
+            requestAnimationFrame(gameLoop);
+        }
+        
+        function update() {
+            // Update game logic (move bullets, spawn aliens, etc.)
+        }
+        
+        function draw() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            // Draw spaceship
+            ctx.fillStyle = 'blue';
+            ctx.fillRect(spaceship.x, spaceship.y, spaceship.width, spaceship.height);
+            // Draw bullets and aliens
+        }
+        
+        window.addEventListener('keydown', function(event) {
+            if (event.key === 'ArrowLeft') spaceship.x -= 10;
+            if (event.key === 'ArrowRight') spaceship.x += 10;
+        });
+        
+        init();
+    </script>
+</body>
+</html>
